@@ -1,0 +1,317 @@
+.starforge-game {
+  --sf-ink: #eff1ff;
+  --sf-muted: #a7b1cd;
+  --sf-border: rgba(181, 176, 242, 0.19);
+  display: grid;
+  gap: 12px;
+  padding: clamp(10px, 2.2vw, 20px);
+  border: 1px solid var(--sf-border);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(38, 35, 75, 0.8),
+    rgba(11, 13, 27, 0.94)
+  );
+  color: var(--sf-ink);
+  overflow: hidden;
+  box-shadow: 0 12px 45px #07071166;
+}
+.sf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sf-sector,
+.sf-overline {
+  color: #8beadf;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  font-size: 0.66rem;
+}
+.sf-header h2 {
+  margin: 2px 0 2px;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  font-weight: 800;
+}
+.sf-header p {
+  color: var(--sf-muted);
+  margin: 0;
+  font-size: 0.86rem;
+}
+.sf-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sf-header-actions .button {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+  min-height: 34px;
+}
+.sf-header-actions button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+.sf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.sf-stat {
+  min-width: 0;
+  border: 1px solid var(--sf-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #11152c;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sf-stat > span {
+  font-size: 0.72rem;
+  color: var(--sf-muted);
+}
+.sf-stat > strong {
+  font-size: clamp(0.95rem, 2.25vw, 1.3rem);
+  line-height: 1.16;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sf-stat small {
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--sf-muted);
+}
+.sf-shield-full {
+  color: #69efd3;
+}
+.sf-shield-empty {
+  color: #414960;
+}
+.sf-urgent {
+  color: #ff998c;
+}
+.sf-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.sf-meter-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.73rem;
+  color: var(--sf-muted);
+}
+.sf-meter-heading strong {
+  color: var(--sf-ink);
+  font-weight: 700;
+}
+.sf-meter-track {
+  height: 7px;
+  background: #151b30;
+  border: 1px solid var(--sf-border);
+  overflow: hidden;
+  border-radius: 30px;
+  margin-top: 4px;
+}
+.sf-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.08s linear;
+}
+.sf-stage {
+  position: relative;
+  overflow: hidden;
+  background: #080d22;
+  border: 1px solid #7774b85c;
+  border-radius: 13px;
+  aspect-ratio: 16/9;
+}
+.sf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.sf-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0708187d;
+  padding: 10px;
+}
+.sf-overlay-card {
+  width: min(480px, 90%);
+  max-height: 96%;
+  overflow: auto;
+  padding: clamp(10px, 3.5vw, 25px);
+  text-align: center;
+  background: #14172ded;
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  border: 1px solid #9690e37a;
+  box-shadow: 0 16px 45px #0303108c;
+}
+.sf-overlay-card h3 {
+  font-size: clamp(1rem, 3vw, 1.7rem);
+  margin: 5px 0 7px;
+  font-weight: 850;
+}
+.sf-overlay-card p {
+  color: #c1c9e1;
+  line-height: 1.45;
+  font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+  margin: 0;
+}
+.sf-overlay-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.sf-overlay-actions .button {
+  font-size: clamp(0.74rem, 1.7vw, 0.95rem);
+  padding: 0.44rem 0.8rem;
+  min-height: 32px;
+}
+.sf-result-line {
+  color: #ced9f1;
+  font-size: 0.8rem;
+  margin-top: 9px;
+}
+.sf-result-line strong {
+  color: #8defdd;
+}
+.sf-notice {
+  color: #b5bfd8;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  min-height: 1.2em;
+}
+.sf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.sf-control-cluster {
+  display: flex;
+  gap: 8px;
+}
+.sf-control {
+  appearance: none;
+  background: linear-gradient(#272b50, #191d37);
+  border: 1px solid #8e90c76b;
+  border-radius: 11px;
+  min-width: 58px;
+  min-height: 53px;
+  padding: 6px 10px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  color: #e9edff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sf-control small {
+  font-size: 0.66rem;
+  color: #d5dbec;
+  line-height: 1;
+  font-weight: 650;
+}
+.sf-control:active {
+  box-shadow: inset 0 0 13px #b3a1ff66;
+  transform: translateY(1px);
+}
+.sf-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+.sf-throttle {
+  background: linear-gradient(#194b45, #15392f);
+  border-color: #62daaf72;
+}
+.sf-brake {
+  background: linear-gradient(#583341, #372537);
+  border-color: #da788d75;
+}
+.sf-boost {
+  background: linear-gradient(#503c7a, #322856);
+  border-color: #b897ff93;
+}
+.sf-key-help {
+  color: #9eaac9;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.sf-key-help strong {
+  color: #d8dffe;
+}
+@media (max-width: 550px) {
+  .starforge-game {
+    border-radius: 14px;
+    gap: 9px;
+  }
+  .sf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sf-stat {
+    padding: 7px 9px;
+  }
+  .sf-control {
+    min-width: 47px;
+    min-height: 53px;
+    padding: 5px 7px;
+  }
+  .sf-control-cluster {
+    gap: 5px;
+  }
+  .sf-overlay-card {
+    padding: 8px 10px;
+    width: 96%;
+  }
+  .sf-overlay-actions {
+    margin-top: 7px;
+  }
+  .sf-key-help {
+    font-size: 0.74rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-meter-fill {
+    transition: none;
+  }
+}
+/* Fit the racing view on laptop screens without cropping the vehicle. */
+@media (min-width: 761px) {
+  .starforge-game {
+    padding: 14px;
+    gap: 8px;
+  }
+  .sf-stat {
+    padding: 6px 10px;
+    gap: 1px;
+  }
+  .sf-stage {
+    width: min(100%, max(480px, calc((100svh - 510px) * 1.7778)));
+    margin-inline: auto;
+  }
+  .sf-controls {
+    justify-content: center;
+    gap: 22px;
+  }
+}

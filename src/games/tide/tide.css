@@ -1,0 +1,676 @@
+/* Tide Town, scoped to this game so the shared platform is unaffected. */
+.tide-game {
+  --tide-panel: #142c37;
+  --tide-border: rgba(146, 223, 209, 0.19);
+  --tide-text: #eafcf4;
+  --tide-muted: #a0c5c1;
+  color: var(--tide-text);
+  border: 1px solid #254b56;
+  border-radius: 22px;
+  padding: clamp(14px, 2vw, 24px);
+  background:
+    radial-gradient(ellipse 70% 45% at 20% 0%, #21515a 0%, transparent 100%),
+    linear-gradient(150deg, #102936, #132531 55%, #10212a);
+  box-shadow: 0 24px 80px #05121b55;
+}
+.tide-game button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tide-game button:focus-visible {
+  outline: 3px solid #f9d88c;
+  outline-offset: 3px;
+}
+.tide-game button:disabled {
+  opacity: 0.43;
+  cursor: not-allowed;
+}
+.tide-game .tide-hero {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tide-game .tide-hero h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.tide-game .tide-hero p {
+  color: var(--tide-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 650px;
+}
+.tide-game .tide-kicker {
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  color: #8be6d2;
+}
+.tide-game .tide-day {
+  border: 1px solid #d1a85a66;
+  background: #b68a2e22;
+  color: #ffdb9d;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 10px 13px;
+}
+.tide-game .tide-day strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.tide-game .tide-resources {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tide-game .tide-resource {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--tide-border);
+  border-radius: 13px;
+  background: #0a202c85;
+}
+.tide-game .tide-resource svg {
+  color: #8adac3;
+}
+.tide-game .tide-resource:nth-child(2) svg {
+  color: #c4c7d7;
+}
+.tide-game .tide-resource:nth-child(3) svg {
+  color: #f2d58a;
+}
+.tide-game .tide-resource:nth-child(4) svg {
+  color: #ffd48a;
+}
+.tide-game .tide-resource.tide-happiness svg {
+  color: #f39e9d;
+}
+.tide-game .tide-resource small {
+  color: var(--tide-muted);
+  font-size: 0.68rem;
+}
+.tide-game .tide-resource strong {
+  grid-column: 1/-1;
+  font-size: clamp(1.12rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+.tide-game .tide-resource > span {
+  grid-column: 1/-1;
+  color: var(--tide-muted);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+.tide-game .tide-resource .tide-gain {
+  color: #9ef0bc;
+}
+.tide-game .tide-play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(245px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.tide-game .tide-map-section,
+.tide-game .tide-plan {
+  background: var(--tide-panel);
+  border: 1px solid var(--tide-border);
+  border-radius: 16px;
+  padding: clamp(10px, 1.4vw, 16px);
+  min-width: 0;
+}
+.tide-game .tide-map-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tide-game .tide-map-top strong {
+  display: block;
+  font-weight: 750;
+  font-size: 1.05rem;
+}
+.tide-game .tide-map-top small {
+  display: block;
+  color: var(--tide-muted);
+  font-size: 0.7rem;
+}
+.tide-game .tide-orders {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 0.73rem;
+  color: #ffe1a4;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #997c3d24;
+}
+.tide-game .tide-map {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 35% 25%, #479caa 0%, #1b697e 100%);
+  border: 1px solid #70c4c055;
+  box-shadow: inset 0 0 38px #0b30445e;
+  max-width: 520px;
+  margin: auto;
+}
+.tide-game .tide-tile {
+  position: relative;
+  padding: 0;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: linear-gradient(#8cc477, #66a963);
+  box-shadow:
+    inset 0 -4px 0 #3c764255,
+    0 3px 0 #16474e99;
+  transition:
+    transform 0.13s,
+    box-shadow 0.13s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tide-game .tide-tile:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 -4px 0 #3c764255,
+    0 4px 4px #0f313d77;
+}
+.tide-game .tide-tile.tide-tile-water {
+  background: transparent;
+  box-shadow: none;
+}
+.tide-game .tide-tile.tide-tile-forest {
+  background: linear-gradient(#67ac83, #4e9a73);
+}
+.tide-game .tide-tile.tide-tile-rock {
+  background: linear-gradient(#a7b7a2, #889f91);
+}
+.tide-game .tide-tile.tide-tile-berry {
+  background: linear-gradient(#81b67d, #609d67);
+}
+.tide-game .tide-tile.tide-constructed {
+  background: linear-gradient(#acd388, #86bc76);
+}
+.tide-game .tide-tile.tide-selected {
+  border-color: #ffe5a9;
+  box-shadow:
+    inset 0 0 0 2px #fbe1a477,
+    0 0 0 2px #113e46;
+  z-index: 1;
+}
+.tide-game .tide-tile.tide-harvested .tide-tile-art {
+  filter: saturate(0.63);
+  opacity: 0.72;
+}
+.tide-game .tide-tile-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tide-game .tide-level-badge,
+.tide-game .tide-gathered-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  display: grid;
+  place-items: center;
+  background: #183c39dc;
+  color: #d8f8a5;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.65rem;
+}
+.tide-game .tide-gathered-badge {
+  color: #bff7dc;
+}
+.tide-game .tide-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 12px;
+}
+.tide-game .tide-legend span {
+  color: var(--tide-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+}
+.tide-game .tide-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.tide-game .tide-key-grass {
+  background: #9bc87b;
+}
+.tide-game .tide-key-forest {
+  background: #398b73;
+}
+.tide-game .tide-key-rock {
+  background: #a5b5ac;
+}
+.tide-game .tide-key-berry {
+  background: #e69b7e;
+}
+.tide-game .tide-actions {
+  border-top: 1px solid var(--tide-border);
+  padding-top: 10px;
+}
+.tide-game .tide-action-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+}
+.tide-game .tide-action-title > span {
+  color: #8fbcba;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  font-weight: 750;
+}
+.tide-game .tide-action-title strong {
+  font-size: 0.92rem;
+}
+.tide-game .tide-buildings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.tide-game .tide-build {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: #1d3d45;
+  border: 1px solid #7fd8c02d;
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 0;
+  min-height: 62px;
+  transition: background 0.2s;
+}
+.tide-game .tide-build:hover:not(:disabled) {
+  background: #28515a;
+  border-color: #8acce155;
+}
+.tide-game .tide-build-icon {
+  width: 42px;
+  flex: none;
+  aspect-ratio: 1;
+  background: linear-gradient(#a1cc88, #79aa70);
+  border-radius: 8px;
+}
+.tide-game .tide-build strong {
+  display: block;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+.tide-game .tide-build small {
+  display: block;
+  color: #aac9c5;
+  font-size: 0.63rem;
+  line-height: 1.12;
+  margin: 2px 0 4px;
+}
+.tide-game .tide-cost {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.tide-game .tide-cost > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #e4d6a8;
+}
+.tide-game .tide-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #83d5c03f;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.tide-game .tide-primary {
+  background: linear-gradient(135deg, #bdf2b2, #acdca0);
+  color: #194137;
+  border-color: #c3f4b3;
+}
+.tide-game .tide-primary:hover:not(:disabled) {
+  background: #d2f7c6;
+}
+.tide-game .tide-secondary {
+  background: #213f4a;
+  border-color: var(--tide-border);
+}
+.tide-game .tide-secondary:hover:not(:disabled) {
+  background: #2b4d58;
+}
+.tide-game .tide-upgrade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tide-game .tide-upgrade p,
+.tide-game .tide-muted {
+  color: var(--tide-muted);
+  margin: 0;
+  font-size: 0.79rem;
+}
+.tide-game .tide-complete-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b5efb2;
+}
+.tide-game .tide-message {
+  padding: 8px 11px;
+  background: #142831;
+  border-radius: 8px;
+  color: #c4e5ce;
+  border-left: 3px solid #84d3ae;
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  min-height: 34px;
+}
+.tide-game .tide-objective-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tide-game .tide-objective-head > svg {
+  color: #ffd98c;
+}
+.tide-game .tide-objective-head strong {
+  display: block;
+  font-weight: 750;
+  font-size: 0.98rem;
+}
+.tide-game .tide-objective-head small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--tide-muted);
+}
+.tide-game .tide-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tide-game .tide-goal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+}
+.tide-game .tide-goal > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c9e5dc;
+  font-size: 0.72rem;
+}
+.tide-game .tide-goal strong {
+  font-size: 0.73rem;
+  color: #e5f5ed;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.tide-game .tide-circle {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #6ba8a4;
+  border-radius: 50%;
+  flex: none;
+}
+.tide-game .tide-goal .tide-progress {
+  grid-column: 1/-1;
+  height: 5px;
+  border-radius: 6px;
+  background: #0c202b;
+  overflow: hidden;
+}
+.tide-game .tide-goal .tide-progress i {
+  display: block;
+  height: 100%;
+  background: #60b9ac;
+  border-radius: 6px;
+  transition: width 0.2s;
+}
+.tide-game .tide-goal.tide-met > span,
+.tide-game .tide-goal.tide-met strong {
+  color: #b5efb2;
+}
+.tide-game .tide-goal.tide-met .tide-progress i {
+  background: #a0df99;
+}
+.tide-game .tide-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #c5e4bc;
+  border: 1px solid #a9dcac33;
+  background: #93c98a12;
+  padding: 9px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.tide-game .tide-hint svg {
+  flex: none;
+  margin-top: 2px;
+}
+.tide-game .tide-hint p {
+  font-size: 0.7rem;
+  line-height: 1.45;
+  margin: 0;
+}
+.tide-game .tide-dusk {
+  color: #e8dcb5;
+  padding-bottom: 10px;
+}
+.tide-game .tide-dusk strong {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+.tide-game .tide-dusk small {
+  color: var(--tide-muted);
+  display: block;
+  line-height: 1.4;
+  font-size: 0.68rem;
+}
+.tide-game .tide-dusk .tide-weather {
+  color: #ffdca5;
+  margin-top: 5px;
+}
+.tide-game .tide-end {
+  background: linear-gradient(135deg, #f1d58d, #edba73);
+  color: #4a3624;
+  border-color: #f9db9e;
+  width: 100%;
+}
+.tide-game .tide-end > svg:last-child {
+  margin-left: auto;
+}
+.tide-game .tide-end:hover:not(:disabled) {
+  background: #f9e5ab;
+}
+.tide-game .tide-reset {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 0.73rem;
+  padding: 8px;
+}
+.tide-game .tide-log {
+  border-top: 1px solid var(--tide-border);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.tide-game .tide-log > span {
+  color: #8eb9b6;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.tide-game .tide-log p {
+  color: #a9c7c2;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  margin: 5px 0;
+}
+.tide-game .tide-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #b0e2a64d;
+  background: linear-gradient(100deg, #2b5142, #284052);
+  border-radius: 15px;
+  margin-top: 15px;
+}
+.tide-game .tide-result-icon {
+  color: #f9d78f;
+  background: #d0f2a923;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.tide-game .tide-result h3 {
+  margin: 0 0 4px;
+  font-weight: 800;
+}
+.tide-game .tide-result p {
+  color: #c0ddc7;
+  margin: 0;
+  font-size: 0.78rem;
+}
+.tide-game .tide-result-actions {
+  margin-left: auto;
+}
+.tide-game .tide-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #93bbba;
+  font-size: 0.7rem;
+  padding-top: 13px;
+}
+.tide-game .tide-footer svg {
+  flex: none;
+}
+.tide-game .tide-footer svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 850px) {
+  .tide-game .tide-play-grid {
+    grid-template-columns: 1fr;
+  }
+  .tide-game .tide-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tide-game .tide-map {
+    max-width: 470px;
+  }
+  .tide-game .tide-plan {
+    order: -1;
+  }
+  .tide-game .tide-goals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 15px;
+  }
+  .tide-game .tide-log {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .tide-game {
+    padding: 10px;
+    border-radius: 15px;
+  }
+  .tide-game .tide-map {
+    padding: 6px;
+    gap: 3px;
+  }
+  .tide-game .tide-tile {
+    border-radius: 5px;
+  }
+  .tide-game .tide-resource {
+    padding: 7px;
+    gap: 2px 5px;
+  }
+  .tide-game .tide-resource svg {
+    width: 15px;
+  }
+  .tide-game .tide-goals {
+    grid-template-columns: 1fr;
+  }
+  .tide-game .tide-buildings {
+    grid-template-columns: 1fr;
+  }
+  .tide-game .tide-build {
+    min-height: 54px;
+  }
+  .tide-game .tide-result-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .tide-game .tide-result-actions .tide-button {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tide-game .tide-tile,
+  .tide-game .tide-build,
+  .tide-game .tide-progress i {
+    transition: none;
+  }
+}

@@ -1,0 +1,345 @@
+.abyss-game {
+  --abyss-accent: #40d6b0;
+  isolation: isolate;
+  color: #ebf6f8;
+  border: 1px solid #243f58;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0, #1a3348, #0c1729 62%);
+  box-shadow: 0 18px 52px #0003;
+  padding: clamp(12px, 2vw, 20px);
+}
+.abyss-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+.abyss-kicker {
+  color: var(--abyss-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+.abyss-header h2 {
+  font-size: clamp(1.3rem, 2.9vw, 2rem);
+  margin: 5px 0 1px;
+  color: #f2feff;
+}
+.abyss-header p,
+.abyss-controls-tip {
+  color: #9ab6c9;
+  font-size: 0.84rem;
+}
+.abyss-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.abyss-stat {
+  min-width: 85px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #385166;
+  background: #122b40;
+}
+.abyss-stat span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  color: #83a8b9;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  font-weight: 800;
+}
+.abyss-stat strong {
+  color: #f1fbff;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+.abyss-stat small {
+  display: block;
+  font-size: 11px;
+  color: #a8bec7;
+  margin-top: 4px;
+}
+.abyss-oxygen {
+  min-width: 128px;
+}
+.abyss-meter {
+  margin-top: 7px;
+  height: 6px;
+  width: 100%;
+  background: #0b1d32;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.abyss-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #139bd8, #70dfda);
+  border-radius: 8px;
+  transition: width 0.16s ease;
+}
+.abyss-meter i.abyss-low {
+  background: #f98e72;
+}
+.abyss-map-wrap {
+  position: relative;
+  border: 1px solid #436275;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a253a;
+  display: flex;
+  justify-content: center;
+}
+.abyss-board {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  max-height: min(66vh, 500px);
+  touch-action: manipulation;
+  user-select: none;
+}
+.abyss-submarine {
+  pointer-events: none;
+}
+.abyss-tile {
+  cursor: default;
+}
+.abyss-pearl {
+  animation: abyss-bob 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.abyss-bubble {
+  animation: abyss-bob 1.7s ease-in-out infinite;
+}
+.abyss-vent {
+  animation: abyss-vent-pulse 1.5s ease-in-out infinite;
+}
+@keyframes abyss-bob {
+  0%,
+  100% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+@keyframes abyss-vent-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.abyss-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: #061421b8;
+  backdrop-filter: blur(2px);
+}
+.abyss-dialog {
+  max-width: 350px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #4e6f82;
+  border-radius: 14px;
+  text-align: center;
+  background: #102b3f;
+  box-shadow: 0 10px 36px #06121e8c;
+}
+.abyss-dialog h3 {
+  color: #e8fbfe;
+  font-size: clamp(1.05rem, 2.5vw, 1.7rem);
+  margin: 5px 0;
+}
+.abyss-dialog p {
+  color: #b1cbd9;
+  font-size: 0.85rem;
+  margin: 7px 0;
+}
+.abyss-win-score {
+  display: block;
+  color: var(--abyss-accent);
+  margin: 8px 0;
+}
+.abyss-primary,
+.abyss-secondary,
+.abyss-direction {
+  color: #e5f6fd;
+  border: 1px solid #3c617a;
+  border-radius: 9px;
+  padding: 8px 14px;
+  background: #1a3c54;
+  font-size: 0.85rem;
+  font-weight: 700;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.abyss-primary {
+  margin-top: 8px;
+  color: #062835;
+  background: #79e5d7;
+  border-color: #9cf5ea;
+}
+.abyss-primary:hover {
+  background: #acfff5;
+}
+.abyss-secondary:hover,
+.abyss-direction:hover {
+  background: #285573;
+  border-color: #80bfd6;
+}
+.abyss-secondary:disabled,
+.abyss-direction:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.abyss-primary:focus-visible,
+.abyss-secondary:focus-visible,
+.abyss-direction:focus-visible {
+  outline: 2px solid #74e8e4;
+  outline-offset: 2px;
+}
+.abyss-message {
+  margin-top: 10px;
+  padding: 10px 12px;
+  color: #bddee5;
+  font-size: 0.87rem;
+  border-radius: 9px;
+  background: #16354966;
+  border-left: 3px solid var(--abyss-accent);
+  min-height: 38px;
+}
+.abyss-control-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.abyss-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 11px;
+  color: #b1c6d3;
+}
+.abyss-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.abyss-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.abyss-legend-pearl {
+  background: #d3f9ff;
+  box-shadow: 0 0 5px #b6f3ff;
+}
+.abyss-legend-dock {
+  background: #54c5f5;
+}
+.abyss-legend-vent {
+  background: #f2946a;
+}
+.abyss-legend-exit {
+  background: #81f3c1;
+}
+.abyss-directions {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(2, 38px);
+  gap: 4px;
+  justify-content: center;
+}
+.abyss-direction {
+  font-size: 21px;
+  line-height: 1;
+  padding: 4px;
+}
+.abyss-direction-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.abyss-direction-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.abyss-direction-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+.abyss-direction-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.abyss-utilities {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.abyss-controls-tip {
+  margin-top: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .abyss-header {
+    align-items: flex-start;
+    gap: 9px;
+    padding-bottom: 10px;
+  }
+  .abyss-stat {
+    min-width: 72px;
+    padding: 6px 8px;
+  }
+  .abyss-stat strong {
+    font-size: 12px;
+  }
+  .abyss-oxygen {
+    min-width: 112px;
+  }
+  .abyss-stat small {
+    font-size: 10px;
+  }
+  .abyss-board {
+    width: 100%;
+    max-height: none;
+  }
+  .abyss-control-bar {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .abyss-legend {
+    grid-column: 1 / -1;
+  }
+  .abyss-directions {
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(2, 42px);
+  }
+  .abyss-utilities {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abyss-pearl,
+  .abyss-bubble,
+  .abyss-vent {
+    animation: none;
+  }
+  .abyss-meter i {
+    transition: none;
+  }
+}

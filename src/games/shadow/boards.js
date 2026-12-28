@@ -1,0 +1,112 @@
+/** Original light-routing boards, each with a verified route. Coordinates are zero-based. */
+const mirror = (x, y, solution, initial = solution) => ({
+  x,
+  y,
+  initial,
+  solution,
+});
+const point = (x, y) => ({ x, y });
+
+export const boards = [
+  {
+    name: "Moonlit Court",
+    subtitle: "Learn to bend the beam",
+    cols: 6,
+    rows: 6,
+    color: "#b6a1ff",
+    source: { x: 0, y: 2, direction: "E" },
+    goal: point(0, 4),
+    crystals: [point(4, 2), point(3, 4)],
+    walls: [point(1, 1), point(3, 3), point(5, 2), point(1, 5)],
+    mirrors: [
+      mirror(2, 2, "/", "\\"),
+      mirror(2, 0, "/"),
+      mirror(4, 0, "\\", "/"),
+      mirror(4, 4, "/", "\\"),
+    ],
+  },
+  {
+    name: "Prism Archive",
+    subtitle: "Wind through the shattered galleries",
+    cols: 7,
+    rows: 7,
+    color: "#86e8f8",
+    source: { x: 0, y: 5, direction: "E" },
+    goal: point(6, 6),
+    crystals: [
+      point(2, 3),
+      point(4, 1),
+      point(5, 3),
+      point(4, 4),
+      point(4, 2),
+      point(6, 5),
+    ],
+    walls: [
+      point(0, 1),
+      point(1, 3),
+      point(1, 2),
+      point(4, 6),
+      point(0, 6),
+      point(6, 0),
+    ],
+    mirrors: [
+      mirror(2, 5, "/", "\\"),
+      mirror(2, 1, "/"),
+      mirror(5, 1, "\\", "/"),
+      mirror(5, 4, "/", "\\"),
+      mirror(3, 4, "\\"),
+      mirror(3, 2, "/", "\\"),
+      mirror(6, 2, "\\", "/"),
+      mirror(0, 3, "\\", "/"),
+      mirror(5, 6, "/"),
+    ],
+  },
+  {
+    name: "Eclipse Observatory",
+    subtitle: "Reunite every star crystal",
+    cols: 8,
+    rows: 8,
+    color: "#f4bc85",
+    source: { x: 0, y: 6, direction: "E" },
+    goal: point(3, 4),
+    crystals: [
+      point(1, 6),
+      point(2, 2),
+      point(5, 1),
+      point(6, 2),
+      point(5, 5),
+      point(4, 4),
+      point(5, 3),
+      point(7, 5),
+      point(3, 7),
+      point(1, 5),
+    ],
+    walls: [
+      point(0, 3),
+      point(3, 5),
+      point(3, 6),
+      point(2, 0),
+      point(5, 4),
+      point(0, 7),
+    ],
+    mirrors: [
+      mirror(2, 6, "/", "\\"),
+      mirror(2, 1, "/", "\\"),
+      mirror(6, 1, "\\", "/"),
+      mirror(6, 5, "/", "\\"),
+      mirror(4, 5, "\\", "/"),
+      mirror(4, 3, "/"),
+      mirror(7, 3, "\\", "/"),
+      mirror(7, 7, "/", "\\"),
+      mirror(1, 7, "\\", "/"),
+      mirror(1, 4, "/", "\\"),
+      mirror(0, 0, "/", "\\"),
+      mirror(5, 6, "\\"),
+      mirror(3, 0, "/", "\\"),
+    ],
+  },
+];
+
+export const stageNames = boards.map((board) => board.name);
+export const MAX_STAGE_SCORE = 1000;
+export const maxScore = MAX_STAGE_SCORE * boards.length;
