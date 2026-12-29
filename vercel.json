@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build:pages",
+  "outputDirectory": "dist-pages",
+  "installCommand": "npm ci"
+}

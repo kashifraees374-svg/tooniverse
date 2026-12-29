@@ -33,3 +33,5 @@ backend/data/
 *.sqlite3
 dist-pages/
 release/
+
+.vercel
